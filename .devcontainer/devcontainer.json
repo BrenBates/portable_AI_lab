@@ -1,0 +1,22 @@
+{
+  "name": "Portable AI Lab (GPU Accelerated)",
+  "image": "rapidsai/base:25.12-cuda12-py3.12",
+  "remoteUser": "root",
+  "runArgs": [
+    "--gpus=all",
+    "--shm-size=2gb"
+  ],
+  "hostRequirements": {
+    "gpu": "optional"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "charliermarsh.ruff"
+      ]
+    }
+  },
+  "postCreateCommand": "pip install polars[gpu] dask-cuda --extra-index-url=https://pypi.nvidia.com && nvidia-smi"
+}
